@@ -5,7 +5,7 @@ import csv
 def reference_chart():
     """
     This is a function used to tabulate the data
-    of the bmi scale for the user, this requries a csv file 'bmi.csv' and two libraries "csv" and "tabulate".
+    of the bmi scale for the user, this requires a csv file 'bmi.csv' and two libraries "csv" and "tabulate".
     It won't take any arguments and won't return anything
     """
     list2 = []
@@ -28,11 +28,9 @@ def calculate_bmi(height, weight):
     Returns:
         float: Calculated BMI.
     """
-    try:
-        bmi = round(weight / (height**2), 2)
-        return bmi
-    except ZeroDivisionError:
-        return None
+    if height<=0 or weight<=0:
+        return none
+    return round(weight/(height ** 2),2)
 
 
 def interpret_bmi(bmi):
@@ -69,8 +67,11 @@ def main():
         weight = float(input("Enter your weight in kilograms: "))
 
         bmi = calculate_bmi(height, weight)
-        result = interpret_bmi(bmi)
-        print(result)
+        if bmi is None:
+            print("Height and Weight must be greater than zero.")
+        else:
+            result=interpret_bmi(bmi)
+            print(result)
 
     except ValueError:
         print("Invalid input. Please enter numerical values for height and weight.")
